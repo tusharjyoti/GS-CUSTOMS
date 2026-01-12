@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GS Customs | Premium Auto Services & Mods</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div id="loader" class="loader-container">
+        <div class="spinner"></div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <img src="logo.jpg" alt="GS Customs Logo">
+                <span>GS CUSTOMS</span>
+            </a>
+            
+            <div class="nav-links" id="navLinks">
+                <a href="#services">Services</a>
+                <a href="#estimator">Estimator</a>
+                <a href="#cars-listing">Inventory</a>
+                <a href="#locations">Locations</a>
+                <a href="#contact">Contact</a>
+                <button class="nav-cta-mobile" onclick="openWhatsApp()">WhatsApp Now</button>
+            </div>
+
+            <div class="nav-actions">
+                <button class="btn-primary-outline" onclick="openWhatsApp()">
+                    <i class="fa-brands fa-whatsapp"></i> Chat
+                </button>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="video-container">
+            <video autoplay muted loop playsinline id="heroVideo" poster="img1.jpg">
+                <source src="video.mp4" type="video/mp4">
+                <source src="video2.mp4" type="video/mp4">
+                <source src="video3.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="overlay"></div>
+        </div>
+        
+        <div class="hero-content reveal-text">
+            <h1>Custom Builds.<br>Clean Repairs.<br><span class="highlight">Premium Finish.</span></h1>
+            <p>Guwahati & Pune's premier destination for automotive perfection. Maintenance, detailing, and mods.</p>
+            <div class="hero-btns">
+                <a href="#estimator" class="btn-primary">Get an Estimate</a>
+                <a href="#cars-listing" class="btn-secondary">View Inventory</a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <span>Explore</span>
+            <div class="line"></div>
+        </div>
+    </header>
+
+    <section class="showcase">
+        <div class="showcase-img" style="background-image: url('img.jpg');">
+            <div class="showcase-overlay">
+                <h2 class="reveal">Adventure Ready.</h2>
+                <p class="reveal">From rugged roof carriers to luxury interiors, we redefine what your vehicle can do.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Expertise</span>
+                <h2>Our Services</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-wrench"></i>
+                    <h3>General Maintenance</h3>
+                    <p>Complete mechanical servicing to keep your engine running smooth.</p>
+                    <button class="text-link" onclick="openServiceModal('Maintenance')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-car-battery"></i>
+                    <h3>Electrical & Battery</h3>
+                    <p>Advanced diagnostics, battery repair, and lighting upgrades.</p>
+                    <button class="text-link" onclick="openServiceModal('Electrical')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-spray-can-sparkles"></i>
+                    <h3>Denting & Painting</h3>
+                    <p>Factory-grade finish, ceramic coating, and dent removal.</p>
+                    <button class="text-link" onclick="openServiceModal('Bodywork')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+                <div class="service-card reveal">
+                    <i class="fa-solid fa-gem"></i>
+                    <h3>Accessories</h3>
+                    <p>Roof carriers, seat covers, floor mats, and custom mods.</p>
+                    <button class="text-link" onclick="openServiceModal('Accessories')">Details <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="estimator" class="section-padding dark-bg">
+        <div class="container">
+            <div class="split-layout">
+                <div class="split-text reveal">
+                    <span class="eyebrow">Plan Your Build</span>
+                    <h2>Modification Cost Estimator</h2>
+                    <p>Select your vehicle type and desired services to get an instant estimated range. Prices may vary upon physical inspection.</p>
+                </div>
+                
+                <div class="estimator-box reveal">
+                    <form id="estimatorForm">
+                        <div class="form-group">
+                            <label>Vehicle Type</label>
+                            <div class="radio-group">
+                                <label class="radio-chip"><input type="radio" name="cartype" value="hatchback" checked> Hatchback</label>
+                                <label class="radio-chip"><input type="radio" name="cartype" value="sedan"> Sedan</label>
+                                <label class="radio-chip"><input type="radio" name="cartype" value="suv"> SUV</label>
+                                <label class="radio-chip"><input type="radio" name="cartype" value="luxury"> Luxury</label>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Brand</label>
+                            <select id="brandSelect" class="custom-select">
+                                <option value="Toyota">Toyota</option>
+                                <option value="Maruti">Maruti Suzuki</option>
+                                <option value="Hyundai">Hyundai</option>
+                                <option value="Mahindra">Mahindra</option>
+                                <option value="Tata">Tata</option>
+                                <option value="Honda">Honda</option>
+                                <option value="BMW">BMW</option>
+                                <option value="Mercedes">Mercedes-Benz</option>
+                                <option value="Audi">Audi</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Modifications & Services</label>
+                            <div class="checkbox-grid">
+                                <label class="check-box"><input type="checkbox" value="paint" data-cost="15000"> Full Paint/Wrap</label>
+                                <label class="check-box"><input type="checkbox" value="alloys" data-cost="25000"> Alloy Wheels</label>
+                                <label class="check-box"><input type="checkbox" value="lighting" data-cost="5000"> Lighting Upgrade</label>
+                                <label class="check-box"><input type="checkbox" value="audio" data-cost="8000"> Audio System</label>
+                                <label class="check-box"><input type="checkbox" value="interior" data-cost="6000"> Seat Covers/Mats</label>
+                                <label class="check-box"><input type="checkbox" value="roof" data-cost="12000"> Roof Carrier</label>
+                                <label class="check-box"><input type="checkbox" value="ceramic" data-cost="10000"> Ceramic Coating</label>
+                                <label class="check-box"><input type="checkbox" value="battery" data-cost="4000"> Battery/Electric</label>
+                            </div>
+                        </div>
+
+                        <div class="estimate-result">
+                            <div class="cost-display">
+                                <span>Estimated Range</span>
+                                <h3 id="costRange">₹0 - ₹0</h3>
+                            </div>
+                            <div class="time-display">
+                                <span>Est. Time</span>
+                                <p id="timeEst">1-2 Days</p>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn-primary full-width" onclick="sendEstimateToWhatsApp()">
+                            Send Estimate on WhatsApp <i class="fa-brands fa-whatsapp"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cars-listing" class="section-padding">
+        <div class="container">
+            <div class="section-header-row">
+                <div class="header-text">
+                    <span class="eyebrow">Inventory</span>
+                    <h2>Cars for Sale</h2>
+                </div>
+                <div class="filters">
+                    <input type="text" id="carSearch" placeholder="Search models..." class="search-input">
+                    <select id="locationFilter" class="filter-select">
+                        <option value="all">All Locations</option>
+                        <option value="Guwahati">Guwahati</option>
+                        <option value="Pune">Pune</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="cars-grid" id="carsGrid">
+                </div>
+        </div>
+    </section>
+
+    <section id="locations" class="section-padding light-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Locations</h2>
+            </div>
+            
+            <div class="locations-wrapper">
+                <div class="location-card reveal">
+                    <div class="loc-info">
+                        <h3>Guwahati (HQ)</h3>
+                        <p>Khanapara Road, near Research Gate, GS Road, Guwahati, Assam, 781029</p>
+                        <p class="sub-loc">Also at: Mangalam Plaza compound, NH-37, Bypass, Beltola</p>
+                        <p class="phone"><i class="fa-solid fa-phone"></i> +91 98590 06151</p>
+                        <p class="hours"><i class="fa-regular fa-clock"></i> Mon-Sat: 10AM - 9PM</p>
+                        <div class="loc-btns">
+                            <a href="https://maps.google.com/?q=Khanapara+Road,+Guwahati,+Assam" target="_blank" class="btn-secondary-sm">Open Maps</a>
+                            <button onclick="openWhatsApp('Guwahati Inquiry')" class="btn-secondary-sm"><i class="fa-brands fa-whatsapp"></i> Chat</button>
+                        </div>
+                    </div>
+                    <div class="map-embed">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3580.865963283257!2d91.79!3d26.16!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x375a596065555555%3A0x8888888888888888!2sGS%20Road%20Guwahati!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin" 
+                            width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+                        </iframe>
+                    </div>
+                </div>
+
+                <div class="location-card reveal">
+                    <div class="loc-info">
+                        <h3>Pune Branch</h3>
+                        <p>Coming Soon / Contact for details</p>
+                        <p>Available Services: Consulting, Parts Ordering</p>
+                        <div class="loc-btns">
+                             <button onclick="openWhatsApp('Pune Branch Inquiry')" class="btn-secondary-sm"><i class="fa-brands fa-whatsapp"></i> Chat with Pune Team</button>
+                        </div>
+                    </div>
+                    <div class="map-embed placeholder-map">
+                        <span>Pune Map Loading...</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">@gscustom.northeast</span>
+                <h2>From Instagram</h2>
+            </div>
+            <div class="insta-grid">
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank" class="insta-item"></a>
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank" class="insta-item"></a>
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank" class="insta-item"></a>
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank" class="insta-item"></a>
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank" class="insta-item"></a>
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank" class="insta-item"></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding dark-bg">
+        <div class="container contact-wrapper">
+            <div class="contact-text reveal">
+                <h2>Ready to Transform Your Ride?</h2>
+                <p>Drop us a message or call us directly. We reply within 2 hours during business times.</p>
+                <div class="contact-methods">
+                    <a href="tel:+919859006151" class="method">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+91 98590 06151</span>
+                    </a>
+                    <a href="tel:+917002112255" class="method">
+                        <i class="fa-solid fa-mobile"></i>
+                        <span>+91 70021 12255</span>
+                    </a>
+                </div>
+            </div>
+            <form id="contactForm" class="contact-form reveal">
+                <div class="input-group">
+                    <input type="text" id="cName" placeholder="Your Name" required>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="cPhone" placeholder="Phone Number" required>
+                </div>
+                <div class="input-group">
+                    <textarea id="cMessage" rows="4" placeholder="How can we help?" required></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-col">
+                <img src="logo.jpg" alt="GS Logo" class="footer-logo">
+                <p>Premium automotive services in India.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <a href="#">Denting & Painting</a>
+                <a href="#">Electrical</a>
+                <a href="#">Accessories</a>
+                <a href="#">Car Sales</a>
+            </div>
+            <div class="footer-col">
+                <h4>Social</h4>
+                <a href="https://www.instagram.com/gscustom.northeast/?hl=en" target="_blank"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                <a href="#" onclick="openWhatsApp()"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 GS Customs. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <a href="#" class="sticky-whatsapp" onclick="openWhatsApp()">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <div id="carModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <div class="modal-body" id="modalBody">
+                </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Message Ready!</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
